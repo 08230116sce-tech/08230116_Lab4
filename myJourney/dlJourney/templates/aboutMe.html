@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>About Me</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #f5f5f5;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        nav {
+            background-color: #1e1e1e;
+            padding: 10px;
+            text-align: center;
+            border-bottom: 2px solid #00bcd4;
+        }
+
+        nav a {
+            color: #00bcd4;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff9800;
+        }
+
+        h1 {
+            text-align: center;
+            color: #00bcd4;
+            margin-top: 30px;
+            text-shadow: 0 0 10px #00bcd4;
+        }
+
+        p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 10px auto;
+            background-color: #1e1e1e;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 188, 212, 0.3);
+        }
+
+        strong {
+            color: #ff9800;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="/">Home</a> | <a href="/about/">About Me</a>
+    </nav>
+
+    <h1>About Me</h1>
+
+    {% if my_info %}
+        <p><strong>Name:</strong> {{ my_info.name }}</p>
+        <p><strong>Age:</strong> {{ my_info.age }}</p>
+        <p><strong>Bio:</strong> {{ my_info.bio }}</p>
+        <p><strong>Hobbies:</strong> {{ my_info.hobbies }}</p>
+    {% else %}
+        <p>No personal info added yet. Add some in admin!</p>
+    {% endif %}
+</body>
+</html>
